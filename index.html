@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login and Registration Page</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: white;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* LEFT SIDE */
+
+        .welcome {
+            width: 60%;
+            background-color: #15558a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .welcome h1 {
+            font-size: 60px;
+            margin-bottom: 30px;
+        }
+
+        .welcome p {
+            font-size: 22px;
+        }
+
+        .user-icon {
+            font-size: 65px;
+        }
+
+        /* RIGHT SIDE */
+
+        .right {
+            width: 40%;
+            margin-left: 60%;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* LOGIN AND REGISTER BOX */
+
+        .login-box,
+        .register-box {
+            width: 350px;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            box-shadow: 0 0 5px #ccc;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #15558a;
+            font-size: 35px;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 17px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #15558a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d416b;
+        }
+
+        #loginMessage,
+        #registerMessage {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 17px;
+        }
+
+        .register-link a {
+            color: #15558a;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* REGISTER FORM */
+
+        .register-box {
+            display: none;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="welcome">
+
+            <h1>Welcome</h1>
+
+            <div class="user-icon">👤</div>
+
+            <p>Login to access your account</p>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right">
+
+            <!-- LOGIN BOX -->
+
+            <div class="login-box">
+
+                <h2>Login</h2>
+
+                <form onsubmit="login(event)">
+
+                    <label>Email</label>
+
+                    <input type="email"
+                           id="loginEmail"
+                           placeholder="Enter your email">
+
+                    <label>Password</label>
+
+                    <input type="password"
+                           id="loginPassword"
+                           placeholder="Enter your password">
+
+                    <button type="submit">
+                        Login
+                    </button>
+
+                    <p id="loginMessage"></p>
+
+                </form>
+
+
+                <div class="register-link">
+
+                    Don't have an account?
+
+                    <br><br>
+
+                    <a onclick="showRegister()">
+                        Register Here
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER BOX -->
+
+            <div class="register-box" id="registerBox">
+
+                <h2>Register</h2>
+
+                <form onsubmit="registerUser(event)">
+
+                    <label>Name</label>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Enter your name">
+
+
+                    <label>Phone Number</label>
+
+                    <input type="tel"
+                           id="phone"
+                           placeholder="Enter phone number">
+
+
+                    <label>Email</label>
+
+                    <input type="email"
+                           id="registerEmail"
+                           placeholder="Enter your email">
+
+
+                    <label>Password</label>
+
+                    <input type="password"
+                           id="registerPassword"
+                           placeholder="Enter password">
+
+
+                    <label>Confirm Password</label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="Confirm password">
+
+
+                    <button type="submit">
+                        Register
+                    </button>
+
+                    <p id="registerMessage"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // LOGIN
+
+        function login(event) {
+
+            event.preventDefault();
+
+            let email =
+                document.getElementById("loginEmail").value.trim();
+
+            let password =
+                document.getElementById("loginPassword").value.trim();
+
+            let message =
+                document.getElementById("loginMessage");
+
+
+            if (email === "") {
+
+                message.innerHTML = "Please enter email";
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            if (password === "") {
+
+                message.innerHTML = "Please enter password";
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            // Get registered details
+
+            let savedEmail =
+                localStorage.getItem("email");
+
+            let savedPassword =
+                localStorage.getItem("password");
+
+
+            if (email === savedEmail &&
+                password === savedPassword) {
+
+                message.innerHTML =
+                    "Login Successful!";
+
+                message.style.color = "green";
+
+            } else {
+
+                message.innerHTML =
+                    "Invalid Email or Password";
+
+                message.style.color = "red";
+            }
+
+        }
+
+
+        // SHOW REGISTER FORM
+
+        function showRegister() {
+
+            document.getElementById("registerBox").style.display =
+                "block";
+
+            document.getElementById("registerBox")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        // REGISTER
+
+        function registerUser(event) {
+
+            event.preventDefault();
+
+
+            let name =
+                document.getElementById("name").value.trim();
+
+            let phone =
+                document.getElementById("phone").value.trim();
+
+            let email =
+                document.getElementById("registerEmail").value.trim();
+
+            let password =
+                document.getElementById("registerPassword").value;
+
+            let confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            let message =
+                document.getElementById("registerMessage");
+
+
+            // Check empty fields
+
+            if (name === "" ||
+                phone === "" ||
+                email === "" ||
+                password === "" ||
+                confirmPassword === "") {
+
+                message.innerHTML =
+                    "Please fill all fields";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            // Check phone number
+
+            if (phone.length !== 10 ||
+                isNaN(phone)) {
+
+                message.innerHTML =
+                    "Enter a valid 10-digit phone number";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            // Check password length
+
+            if (password.length < 5) {
+
+                message.innerHTML =
+                    "Password must contain at least 5 characters";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            // Check password match
+
+            if (password !== confirmPassword) {
+
+                message.innerHTML =
+                    "Passwords do not match";
+
+                message.style.color = "red";
+
+                return;
+            }
+
+
+            // Save registration details
+
+            localStorage.setItem("name", name);
+
+            localStorage.setItem("phone", phone);
+
+            localStorage.setItem("email", email);
+
+            localStorage.setItem("password", password);
+
+
+            message.innerHTML =
+                "Registration Successful!";
+
+            message.style.color = "green";
+
+
+            // Clear registration form
+
+            document.getElementById("name").value = "";
+
+            document.getElementById("phone").value = "";
+
+            document.getElementById("registerEmail").value = "";
+
+            document.getElementById("registerPassword").value = "";
+
+            document.getElementById("confirmPassword").value = "";
+
+
+            // Put registered email in login
+
+            document.getElementById("loginEmail").value =
+                email;
+
+
+            // Hide register box after registration
+
+            setTimeout(function() {
+
+                document.getElementById("registerBox").style.display =
+                    "none";
+
+            }, 1500);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
